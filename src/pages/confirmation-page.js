@@ -120,13 +120,14 @@ export class ConfirmationPage extends LitElement {
     }
 
     .summary-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 12px 0;
-      border-bottom: 1px solid #eee;
-      font-size: 13px;
-    }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
 
     .details {
       display: grid;
@@ -154,7 +155,39 @@ export class ConfirmationPage extends LitElement {
       font-weight: bold;
       text-transform: uppercase;
     }
+.summary-product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
 
+.summary-image {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: #f3f3f3;
+  border: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.summary-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.summary-qty {
+  font-size: 10px;
+  color: #777;
+}
     @media (max-width: 700px) {
       .confirmation-card {
         grid-template-columns: 1fr;
@@ -300,19 +333,34 @@ export class ConfirmationPage extends LitElement {
             <h2>Items (${this.cartProducts.length})</h2>
 
             ${this.cartProducts.map(product => html`
-              <div class="summary-item">
-                <span>
-                  ${product.name}
-                  × ${product.quantity}
-                </span>
+  <div class="summary-item">
 
-                <strong>
-                  $${(
+    <div class="summary-product">
+      <img
+        class="summary-image"
+        src=${product.image}
+        alt=${product.name}
+      />
+
+      <div class="summary-info">
+        <span class="summary-name">
+          ${product.name}
+        </span>
+
+        <span class="summary-qty">
+          Qty: ${product.quantity}
+        </span>
+      </div>
+    </div>
+
+    <strong>
+      $${(
               product.price * product.quantity
             ).toFixed(2)}
-                </strong>
-              </div>
-            `)}
+    </strong>
+
+  </div>
+`)}
 
             <div class="details">
 
