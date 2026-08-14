@@ -1,0 +1,147 @@
+/**
+ * PULSE7 Design Tokens — Cart & Checkout microfrontend (Lit + Material Web)
+ *
+ * These values mirror the MUI theme of the Catalog microfrontend (React).
+ * Both microfrontends must stay in sync: change a value here and in the
+ * catalog's `src/theme/theme.js` at the same time.
+ *
+ * Custom properties declared on :root inherit into every shadow root, so Lit
+ * components can consume them from inside `static styles = css\`\``.
+ */
+
+:root {
+  /* ---------------------------------------------------------------- Color */
+  --p7-color-background: #f9f9f7;
+  --p7-color-surface: #ffffff;
+  --p7-color-text-primary: #1a1c1b;
+  --p7-color-text-secondary: #5f625f;
+  --p7-color-primary: #ccff00;
+  --p7-color-primary-hover: #b8e600;
+  --p7-color-primary-soft: #f2ffb3;
+  --p7-color-on-primary: #1a1c1b;
+  --p7-color-secondary: #0040e0;
+  --p7-color-on-secondary: #ffffff;
+  --p7-color-border: #e3e5df;
+  --p7-color-error: #ba1a1a;
+
+  /* Inverted surfaces (footer, primary buttons) */
+  --p7-color-inverse-surface: #1a1c1b;
+  --p7-color-on-inverse: #ffffff;
+  --p7-color-on-inverse-muted: rgba(255, 255, 255, 0.65);
+  --p7-color-on-inverse-subtle: rgba(255, 255, 255, 0.5);
+  --p7-color-divider-inverse: rgba(255, 255, 255, 0.12);
+
+  /* Neutral fills used by image placeholders / demo notes */
+  --p7-color-neutral-fill: #f4f4f4;
+  --p7-color-scrim: rgba(26, 28, 27, 0.32);
+
+  /* ----------------------------------------------------------- Typography */
+  --p7-font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --p7-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --p7-font-size-2xs: 0.625rem; /* 10px */
+  --p7-font-size-xs: 0.75rem; /* 12px */
+  --p7-font-size-sm: 0.875rem; /* 14px */
+  --p7-font-size-md: 1rem; /* 16px */
+  --p7-font-size-lg: 1.25rem; /* 20px */
+  --p7-font-size-xl: 1.5rem; /* 24px */
+  --p7-font-size-2xl: 2rem; /* 32px */
+  --p7-font-size-3xl: 2.5rem; /* 40px */
+
+  /* Wordmark sizes: navbar (sm/lg breakpoints) and footer/drawer */
+  --p7-brand-size-sm: 1.75rem; /* 28px */
+  --p7-brand-size-md: 2rem; /* 32px */
+  --p7-brand-size-lg: 2.5rem; /* 40px */
+
+  --p7-font-weight-regular: 400;
+  --p7-font-weight-medium: 500;
+  --p7-font-weight-semibold: 600;
+  --p7-font-weight-bold: 700;
+
+  --p7-tracking-tight: -0.02em;
+  --p7-tracking-normal: 0;
+  --p7-tracking-wide: 0.05em;
+
+  --p7-line-height-tight: 1.15;
+  --p7-line-height-normal: 1.5;
+
+  /* -------------------------------------------------------------- Spacing */
+  /* 8px base scale, identical to MUI's default theme.spacing() */
+  --p7-space-1: 8px;
+  --p7-space-2: 16px;
+  --p7-space-2-5: 20px;
+  --p7-space-3: 24px;
+  --p7-space-4: 32px;
+  --p7-space-5: 40px;
+  --p7-space-6: 48px;
+  --p7-space-8: 64px;
+  --p7-space-10: 80px;
+
+  /* ---------------------------------------------------------------- Shape */
+  --p7-radius-sm: 6px; /* MuiButton override */
+  --p7-radius-md: 16px; /* theme.shape.borderRadius */
+  --p7-radius-full: 999px;
+
+  /* --------------------------------------------------------------- Layout */
+  --p7-container-max: 1280px;
+  --p7-container-pad-x: var(--p7-space-2-5); /* 20px, xs */
+  --p7-container-pad-x-md: var(--p7-space-6); /* 48px, md */
+  --p7-container-pad-x-lg: var(--p7-space-8); /* 64px, lg */
+  --p7-drawer-width: 280px;
+
+  /* Breakpoints are documented here but must be literal in @media queries */
+  /* sm 600px · md 900px · lg 1200px (MUI defaults) */
+
+  /* ------------------------------------------------------------- Borders */
+  --p7-border-width: 1px;
+  --p7-border-width-strong: 1.5px;
+  --p7-border: var(--p7-border-width) solid var(--p7-color-border);
+
+  /* ------------------------------------------------------------ Motion */
+  --p7-transition-fast: 0.15s ease;
+  --p7-transition-base: 0.2s ease;
+}
+
+/**
+ * Material Web system tokens.
+ * Mapping the brand tokens above onto `--md-sys-*` makes every @material/web
+ * component adopt the PULSE7 look without per-component overrides.
+ */
+:root {
+  --md-sys-color-primary: var(--p7-color-primary);
+  --md-sys-color-on-primary: var(--p7-color-on-primary);
+  --md-sys-color-primary-container: var(--p7-color-primary-soft);
+  --md-sys-color-on-primary-container: var(--p7-color-text-primary);
+  --md-sys-color-secondary: var(--p7-color-secondary);
+  --md-sys-color-on-secondary: var(--p7-color-on-secondary);
+  --md-sys-color-surface: var(--p7-color-surface);
+  --md-sys-color-surface-container: var(--p7-color-background);
+  --md-sys-color-surface-container-high: var(--p7-color-surface);
+  --md-sys-color-surface-container-highest: var(--p7-color-background);
+  --md-sys-color-on-surface: var(--p7-color-text-primary);
+  --md-sys-color-on-surface-variant: var(--p7-color-text-secondary);
+  --md-sys-color-background: var(--p7-color-background);
+  --md-sys-color-on-background: var(--p7-color-text-primary);
+  --md-sys-color-outline: var(--p7-color-border);
+  --md-sys-color-outline-variant: var(--p7-color-border);
+  --md-sys-color-error: var(--p7-color-error);
+  --md-sys-color-on-error: #ffffff;
+
+  --md-sys-typescale-label-large-font: var(--p7-font-body);
+  --md-sys-typescale-label-large-weight: var(--p7-font-weight-semibold);
+  --md-sys-typescale-label-large-size: var(--p7-font-size-sm);
+  --md-sys-typescale-label-large-tracking: var(--p7-tracking-wide);
+  --md-sys-typescale-body-large-font: var(--p7-font-body);
+  --md-sys-typescale-body-medium-font: var(--p7-font-body);
+  --md-sys-typescale-title-medium-font: var(--p7-font-body);
+
+  /* MUI overrides MuiButton to a 6px radius and removes elevation */
+  --md-filled-button-container-shape: var(--p7-radius-sm);
+  --md-outlined-button-container-shape: var(--p7-radius-sm);
+  --md-text-button-container-shape: var(--p7-radius-sm);
+  --md-outlined-button-outline-width: var(--p7-border-width-strong);
+  --md-outlined-button-outline-color: var(--p7-color-text-primary);
+  --md-outlined-button-label-text-color: var(--p7-color-text-primary);
+  --md-outlined-text-field-container-shape: var(--p7-radius-sm);
+  --md-icon-button-icon-size: 24px;
+}

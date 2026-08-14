@@ -2,32 +2,42 @@ import aeroStrider from '../assets/aero-strider.jpg'
 import p7Jacket from '../assets/p7-jacket.jpg'
 import resistanceBands from '../assets/resistance-bands.jpg'
 
-export const products = [
-    {
-        id: 1,
-        name: 'Aero Strider Pro',
-        price: 240,
-        quantity: 1,
-        size: '10.5',
-        color: 'Volt/Carbon',
-        image: aeroStrider
-    },
-    {
-        id: 2,
-        name: 'P7-Void Running Jacket',
-        price: 185,
-        quantity: 1,
-        size: 'M',
-        color: 'Onyx',
-        image: p7Jacket
-    },
-    {
-        id: 3,
-        name: 'High-Performance Resistance Bands',
-        price: 45,
-        quantity: 2,
-        size: 'Heavy',
-        color: 'Cobalt/Black',
-        image: resistanceBands
-    }
+/**
+ * Mock cart contents used in local DEV only (`import.meta.env.DEV`).
+ * Production builds start with an empty cart when `mfe_cart_state` is missing.
+ *
+ * Shape matches the shared cart item contract (see src/lib/mfe-events.js):
+ * { productId, name, price, image, qty, size?, color? }
+ *
+ * Product ids and prices mirror the catalog microfrontend's products.json so a
+ * `cart:add` for P001 merges into the existing line instead of duplicating it.
+ */
+export const seedCartItems = [
+  {
+    productId: 'P001',
+    name: 'AERO STRIDER PRO',
+    price: 189,
+    image: aeroStrider,
+    qty: 1,
+    size: '10.5',
+    color: 'Volt/Carbon',
+  },
+  {
+    productId: 'P002',
+    name: 'P7-VOID JACKET',
+    price: 185,
+    image: p7Jacket,
+    qty: 1,
+    size: 'M',
+    color: 'Onyx',
+  },
+  {
+    productId: 'P006',
+    name: 'POWER-FLEX RESISTANCE BANDS',
+    price: 45,
+    image: resistanceBands,
+    qty: 2,
+    size: 'Heavy',
+    color: 'Cobalt/Black',
+  },
 ]

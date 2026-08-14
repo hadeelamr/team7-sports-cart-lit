@@ -1,256 +1,189 @@
 import { LitElement, html, css } from 'lit'
+
 import '../components/cart-item.js'
 import '../components/checkout-steps.js'
+
 import '@material/web/button/filled-button.js'
+import '@material/web/button/text-button.js'
+import '@material/web/textfield/outlined-text-field.js'
+import '@material/web/icon/icon.js'
+
+import { actionStyles, pageStyles, summaryStyles } from '../styles/shared-styles.js'
 
 export class CartPage extends LitElement {
-    static properties = {
-        cartProducts: { type: Array },
-        total: { type: Number }
-    }
+  static properties = {
+    cartItems: { type: Array },
+    total: { type: Number },
+  }
 
-    static styles = css`
-    :host {
-      display: block;
-      font-family: Arial, sans-serif;
-    }
-
-    .cart-page {
-      max-width: 1100px;
-      margin: 35px auto;
-      padding: 0 20px;
-    }
-
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 36px;
-      text-transform: uppercase;
-    }
-
-    .continue-shopping {
-      font-size: 12px;
-      color: #555;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .items {
-      background: white;
-      padding: 0 22px;
-      border: 1px solid #e5e5e5;
-    }
-
-    .summary {
-      background: white;
-      border: 1px solid #e5e5e5;
-      padding: 24px;
-    }
-
-    .summary h2 {
-      margin-top: 0;
-      padding-bottom: 15px;
-      border-bottom: 1px solid #eee;
-      text-transform: uppercase;
-      font-size: 20px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 10px 0;
-      font-size: 13px;
-    }
-
-    .discount-title {
-      margin-top: 18px;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .discount {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .discount input {
-      padding: 10px;
-      border: 1px solid #ddd;
-      min-width: 0;
-    }
-
-    .apply {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .divider {
-      border-top: 1px solid #eee;
-      margin: 20px 0;
-    }
-
-    .total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 23px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    md-filled-button {
-      width: 100%;
-      margin-top: 22px;
-
-      --md-filled-button-container-color: #baff00;
-      --md-filled-button-label-text-color: #111;
-      --md-filled-button-container-shape: 0px;
-    }
-
-    .secure {
-      margin-top: 12px;
-      text-align: center;
-      color: #777;
-      font-size: 10px;
-    }
-
-    .empty {
-      padding: 50px 20px;
-      text-align: center;
-    }
-
-    @media (max-width: 750px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
+  static styles = [
+    pageStyles,
+    summaryStyles,
+    actionStyles,
+    css`
       .title-row {
-        align-items: flex-start;
-        gap: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--p7-space-2);
+        margin-bottom: var(--p7-space-3);
       }
 
       h1 {
-        font-size: 28px;
+        font-size: var(--p7-font-size-3xl);
+      }
+
+      a.continue-shopping {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: var(--p7-font-size-xs);
+        font-weight: var(--p7-font-weight-semibold);
+        letter-spacing: var(--p7-tracking-wide);
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--p7-color-text-secondary);
+        white-space: nowrap;
+      }
+
+      a.continue-shopping:hover {
+        color: var(--p7-color-text-primary);
+      }
+
+      a.continue-shopping md-icon {
+        --md-icon-size: 18px;
       }
 
       .items {
-        padding: 0 15px;
+        background: var(--p7-color-surface);
+        border: var(--p7-border);
+        border-radius: var(--p7-radius-md);
+        padding: 0 var(--p7-space-3);
       }
-    }
-  `
 
-    constructor() {
-        super()
-        this.cartProducts = []
-        this.total = 0
-    }
+      .items cart-item:last-of-type::part(item) {
+        border-bottom: none;
+      }
 
-    goToShipping() {
-        this.dispatchEvent(
-            new CustomEvent('go-to-shipping', {
-                bubbles: true,
-                composed: true
-            })
-        )
-    }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--p7-space-2);
+        padding: var(--p7-space-1) 0;
+        font-size: var(--p7-font-size-sm);
+        color: var(--p7-color-text-secondary);
+      }
 
-    handleQuantityChange(event) {
-        this.dispatchEvent(
-            new CustomEvent('quantity-change', {
-                detail: event.detail,
-                bubbles: true,
-                composed: true
-            })
-        )
-    }
+      .summary-row strong {
+        color: var(--p7-color-text-primary);
+      }
 
-    handleRemoveItem(event) {
-        this.dispatchEvent(
-            new CustomEvent('remove-item', {
-                detail: event.detail,
-                bubbles: true,
-                composed: true
-            })
-        )
-    }
+      .discount-title {
+        margin: var(--p7-space-2) 0 var(--p7-space-1);
+        font-size: var(--p7-font-size-2xs);
+        font-weight: var(--p7-font-weight-semibold);
+        letter-spacing: var(--p7-tracking-wide);
+        text-transform: uppercase;
+      }
 
-    render() {
-        return html`
-      <main class="cart-page">
+      .discount {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--p7-space-1);
+        align-items: center;
+      }
 
-        <checkout-steps
-          .currentStep=${'cart'}>
-        </checkout-steps>
+      md-outlined-text-field {
+        --md-outlined-text-field-container-shape: var(--p7-radius-sm);
+        --md-outlined-text-field-top-space: 8px;
+        --md-outlined-text-field-bottom-space: 8px;
+      }
+
+      .divider {
+        border-top: var(--p7-border);
+        margin: var(--p7-space-2) 0;
+      }
+
+      .empty {
+        padding: var(--p7-space-6) var(--p7-space-2);
+        text-align: center;
+      }
+
+      .empty p {
+        color: var(--p7-color-text-secondary);
+        font-size: var(--p7-font-size-sm);
+      }
+
+      @media (max-width: 900px) {
+        h1 {
+          font-size: var(--p7-font-size-2xl);
+        }
+
+        .items {
+          padding: 0 var(--p7-space-2);
+        }
+      }
+    `,
+  ]
+
+  constructor() {
+    super()
+    this.cartItems = []
+    this.total = 0
+  }
+
+  get itemCount() {
+    return this.cartItems.reduce((count, item) => count + item.qty, 0)
+  }
+
+  goToShipping() {
+    this.dispatchEvent(new CustomEvent('go-to-shipping', { bubbles: true, composed: true }))
+  }
+
+  render() {
+    return html`
+      <div class="page">
+        <checkout-steps currentStep="cart"></checkout-steps>
 
         <div class="title-row">
           <h1>Your Cart</h1>
 
-          <span class="continue-shopping">
-            ← Continue Shopping
-          </span>
+          <a class="continue-shopping" href="/products">
+            <md-icon>arrow_back</md-icon>
+            Continue Shopping
+          </a>
         </div>
 
-        <div class="layout">
-
+        <div class="content">
           <section class="items">
-            ${this.cartProducts.length === 0
-                ? html`
+            ${this.cartItems.length === 0
+              ? html`
                   <div class="empty">
                     <h2>Your cart is empty</h2>
-                    <p>Add products to continue shopping.</p>
+                    <p>Add products from the catalog to continue.</p>
                   </div>
                 `
-                : this.cartProducts.map(product => html`
-                  <cart-item
-                    .productId=${product.id}
-                    name=${product.name}
-                    price=${product.price}
-                    quantity=${product.quantity}
-                    size=${product.size}
-                    color=${product.color}
-                    image=${product.image}
-                    @quantity-change=${this.handleQuantityChange}
-                    @remove-item=${this.handleRemoveItem}>
-                  </cart-item>
-                `)}
+              : this.cartItems.map(
+                  item => html`
+                    <cart-item
+                      productId=${item.productId}
+                      name=${item.name}
+                      price=${item.price}
+                      qty=${item.qty}
+                      size=${item.size ?? ''}
+                      color=${item.color ?? ''}
+                      image=${item.image}
+                    ></cart-item>
+                  `
+                )}
           </section>
 
-          <aside class="summary">
+          <aside class="card">
             <h2>Order Summary</h2>
 
             <div class="summary-row">
-              <span>
-                Subtotal
-                (${this.cartProducts.reduce(
-                    (count, product) =>
-                        count + product.quantity,
-                    0
-                )} items)
-              </span>
-
-              <strong>
-                $${this.total.toFixed(2)}
-              </strong>
+              <span>Subtotal (${this.itemCount} items)</span>
+              <strong>$${this.total.toFixed(2)}</strong>
             </div>
 
             <div class="summary-row">
@@ -258,44 +191,38 @@ export class CartPage extends LitElement {
               <span>Calculated at checkout</span>
             </div>
 
-            <div class="discount-title">
-              Discount Code
-            </div>
+            <p class="discount-title">Discount Code</p>
 
             <div class="discount">
-              <input
-                type="text"
-                placeholder="Discount code"
-              >
+              <md-outlined-text-field label="Discount code"></md-outlined-text-field>
 
-              <button class="apply">
-                Apply
-              </button>
+              <md-text-button>Apply</md-text-button>
             </div>
 
             <div class="divider"></div>
 
-            <div class="total">
+            <div class="summary-total">
               <span>Total</span>
               <span>$${this.total.toFixed(2)}</span>
             </div>
 
             <md-filled-button
-              ?disabled=${this.cartProducts.length === 0}
-              @click=${this.goToShipping}>
-              Checkout →
+              class="cta"
+              ?disabled=${this.cartItems.length === 0}
+              @click=${this.goToShipping}
+            >
+              Checkout
+              <md-icon slot="icon">arrow_forward</md-icon>
             </md-filled-button>
 
-            <div class="secure">
-              Secure checkout powered by PULSE7.
-              No real payment is processed.
-            </div>
+            <p class="secure">
+              Secure checkout powered by PULSE7. No real payment is processed.
+            </p>
           </aside>
-
         </div>
-      </main>
+      </div>
     `
-    }
+  }
 }
 
 customElements.define('cart-page', CartPage)
